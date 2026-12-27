@@ -1,0 +1,12 @@
+data/
+runs/
+logs/
+__pycache__/
+*.private.*
+*.pt
+*.pth
+*.npy
+*.npz
+server/
+backup/
+*.stages.csv
