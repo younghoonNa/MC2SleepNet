@@ -1,6 +1,6 @@
 # MC2SleepNet
 
-[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet)
+[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677161-1f77b4.svg)](https://doi.org/10.5281/zenodo.25677161)
 
 **Automatic sleep stage classification (sleep staging) from one EEG channel.** PyTorch code and trained weights for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
@@ -189,6 +189,8 @@ $R test     --init runs/fine
   year    = {2025}
 }
 ```
+
+The code itself has the DOI [10.5281/zenodo.25677161](https://doi.org/10.5281/zenodo.25677161), which always leads to the newest version.
 
 If you use the NSRR cohorts, please also cite [Zhang et al., JAMIA 2018](https://doi.org/10.1093/jamia/ocy064) and the references listed on the page of each dataset.
 
