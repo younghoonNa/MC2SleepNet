@@ -138,7 +138,7 @@ git clone https://github.com/younghoonNa/MC2SleepNet && cd MC2SleepNet
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.11 and PyTorch 2.13. The pictures need `matplotlib` as well.
+Tested with Python 3.11 and PyTorch 2.13; every step also runs with Python 3.9 and PyTorch 2.8. The pictures need `matplotlib` as well.
 
 ## Data
 

@@ -1,5 +1,5 @@
 """MC2SleepNet: automatic sleep stage classification from one EEG channel (arXiv 2502.17470)."""
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __all__ = ["stage_edf", "stage_array", "Night", "STAGES"]
 
 

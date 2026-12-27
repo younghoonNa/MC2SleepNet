@@ -10,7 +10,7 @@ readme = "PYPI.md"
 license = "CC-BY-NC-4.0"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
 authors = [{ name = "Younghoon Na" }]
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 dependencies = ["numpy>=1.23", "scipy>=1.9", "onnxruntime>=1.16"]
 keywords = ["sleep staging", "sleep stage classification", "EEG", "single-channel EEG", "polysomnography", "hypnogram", "EDF", "SHHS"]
 classifiers = [
