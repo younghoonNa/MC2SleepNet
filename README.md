@@ -1,12 +1,13 @@
 # MC2SleepNet
 
-[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Demo](https://img.shields.io/badge/Demo-try%20it%20in%20the%20browser-6a4ce2.svg)](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677161-1f77b4.svg)](https://doi.org/10.5281/zenodo.25677161)
+[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Demo](https://img.shields.io/badge/Demo-try%20it%20in%20the%20browser-6a4ce2.svg)](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet) [![PyPI](https://img.shields.io/pypi/v/mc2sleepnet.svg)](https://pypi.org/project/mc2sleepnet/) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677161-1f77b4.svg)](https://doi.org/10.5281/zenodo.25677161)
 
 **Automatic sleep stage classification (sleep staging) from one EEG channel.** PyTorch code and trained weights for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
 - **SHHS visit 1:** accuracy 88.6 %, macro-F1 82.1 %, kappa 0.841 on 1,639 test nights, the same as in the paper.
 - **One model for eight cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.
 - **[Try it in your browser](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet):** open an EDF file and get the hypnogram. Nothing to install, and the file stays on your computer.
+- **`pip install mc2sleepnet`:** stages of a night with one command, without PyTorch.
 - All preparation, splits and scoring are in this repository, so other models can be compared on the same nights.
 
 ![Model](assets/model.png)
@@ -102,7 +103,35 @@ F1 of each stage for the model trained on all eight cohorts, and mean ± SD over
 
 More numbers, also for the other models and with the 21 predictions of an epoch added up: [`results/benchmark.csv`](results/benchmark.csv).
 
-## Installation
+## Score your own recording
+
+```
+pip install mc2sleepnet
+mc2sleepnet night.edf
+```
+
+That is all: the pretrained model is inside the package (23 MB), and neither PyTorch nor a GPU is needed. The command finds the EEG channel and writes the stage and its probabilities for every 30 s to `night.stages.csv`, in a few seconds per night.
+
+```
+mc2sleepnet night.edf --list                      # names of the channels
+mc2sleepnet night.edf --channel C4 --ref A1       # choose the channel yourself
+mc2sleepnet night.edf --plot night.png            # hypnogram, needs matplotlib
+mc2sleepnet *.edf --out results                   # many nights
+```
+
+```python
+from mc2sleepnet import stage_edf, stage_array
+night = stage_edf("night.edf")                    # night.stages, night.probabilities
+night = stage_array(x, fs)                        # one signal in microvolts
+```
+
+- **Without installing anything:** the [demo page](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet) does the same in your browser.
+- Leave out `--ref` if the channel is already a difference, such as `C4-A1` or `C3_M2`.
+- The model was trained on C4 or C3 against the opposite ear. Expect lower accuracy on other positions.
+- Your own checkpoint of `train.py` works too: `--weights runs/fine/best_mf1.pt` (needs PyTorch). Ours are on [Hugging Face](https://huggingface.co/younghoonNa0223/MC2SleepNet): `mc2sleepnet_eight_cohorts.pt` is the built-in model, `mc2sleepnet_shhs.pt` gives the SHHS numbers above.
+- For research only, not a medical device.
+
+## Installation for training and benchmarks
 
 ```
 git clone https://github.com/younghoonNa/MC2SleepNet && cd MC2SleepNet
@@ -110,29 +139,6 @@ pip install -r requirements.txt
 ```
 
 Tested with Python 3.11 and PyTorch 2.13. The pictures need `matplotlib` as well.
-
-## Score your own recording
-
-The quickest way is the [demo page](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet). On your own machine, one EDF file and one EEG channel are enough (about 11 s per night on one CPU core, 4 s on four):
-
-```
-curl -LO https://huggingface.co/younghoonNa0223/MC2SleepNet/resolve/main/mc2sleepnet_eight_cohorts.pt
-python predict.py night.edf --list                                                  # names of the channels
-python predict.py night.edf --channel C4 --ref A1 --weights mc2sleepnet_eight_cohorts.pt --out night.csv --plot night.png
-```
-
-The CSV has one row per 30-s epoch with the stage and the five probabilities:
-
-```
-epoch,start_s,stage,p_W,p_N1,p_N2,p_N3,p_REM
-1,0,W,0.9995,0.0001,0.0001,0.0001,0.0002
-```
-
-- **Weights** are on [Hugging Face](https://huggingface.co/younghoonNa0223/MC2SleepNet): `mc2sleepnet_eight_cohorts.pt` for your own recordings, `mc2sleepnet_shhs.pt` for the SHHS numbers above. A checkpoint of your own training works too (`runs/fine/best_mf1.pt`).
-- Leave out `--ref` if the channel is already a difference, such as `C4-A1` or `C3_M2`.
-- The models were trained on C4 or C3 against the opposite ear. Expect lower accuracy on other positions.
-- Resampling and filtering are done inside; the signal must be in physical units (V, mV or µV).
-- For research only, not a medical device.
 
 ## Data
 

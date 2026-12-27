@@ -12,18 +12,18 @@ A Python port of the MATLAB preparation used by XSleepNet / SleepTransformer / L
 
     python preprocess/shhs.py --root /path/to/shhs --out data/shhs --workers 32
 """
-import argparse, csv, json, os, re
+import argparse, csv, json, os, re, sys
 from multiprocessing import Pool
 from pathlib import Path
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 import numpy as np
-from scipy.signal import filtfilt, firwin, resample_poly
+from scipy.signal import filtfilt, firwin
 
-FS, EPOCH = 100, 3000
-UNIT = {"mv": 1e3, "v": 1e6}                                  # to microvolts
-BAND = firwin(101, [0.3, 40.0], fs=FS, pass_zero=False)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mc2sleepnet.edf import BAND, EPOCH, FS, read_edf, to_100, zero_frame
+
 HIGH = firwin(101, 10.0, fs=FS, pass_zero=False)
 STAGE = re.compile(r"<EventType>Stages.Stages</EventType>\s*<EventConcept>([0-9a-zA-Z\s|]+)</EventConcept>\s*"
                    r"<Start>([0-9.]+)</Start>\s*<Duration>([0-9.]+)</Duration>")
@@ -43,39 +43,6 @@ def read_stages(path):
     return np.array(out, dtype=np.int64)
 
 
-def read_edf(path, wanted):
-    """Wanted channels in microvolts (names compared without punctuation, as edfread.m does)."""
-    with open(path, "rb") as f:
-        head = f.read(256)
-        ns, records, seconds = int(head[252:256]), int(head[236:244]), float(head[244:252])
-        h = f.read(ns * 256)
-        raw = np.frombuffer(f.read(), dtype="<i2")
-    field = lambda start, width: [h[ns * start + i * width: ns * start + (i + 1) * width].decode("latin1").strip() for i in range(ns)]
-    label = [re.sub(r"\W", "", x) for x in field(0, 16)]
-    unit = field(96, 8)
-    pmin, pmax, dmin, dmax = (np.array(field(s, 8), dtype=float) for s in (104, 112, 120, 128))
-    n = np.array(field(216, 8), dtype=int)
-    per = int(n.sum())
-    records = min(records, raw.size // per) if records > 0 else raw.size // per
-    raw = raw[: records * per].reshape(records, per)
-    at = np.concatenate([[0], np.cumsum(n)])
-    out = {}
-    for w in wanted:
-        i = label.index(w)
-        gain = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i])
-        x = raw[:, at[i]: at[i + 1]].reshape(-1).astype(np.float64)
-        out[w] = ((x * gain + (pmax[i] - gain * dmax[i])) * UNIT.get(unit[i].lower(), 1.0), n[i] / seconds)
-    return out
-
-
-def to_100(x, fs):
-    fs = int(round(fs))
-    if fs == FS:
-        return x
-    g = np.gcd(fs, FS)
-    return resample_poly(x, FS // g, fs // g)
-
-
 def trim_wake(stages):
     """Slice kept by the original wake trimming, including its off-by-one at the start of sleep."""
     n = len(stages)
@@ -92,12 +59,6 @@ def trim_wake(stages):
         return slice(0, n)
     remove = evening + morning - second
     return slice(remove, n) if evening > remove else slice(evening, n - (remove - evening))
-
-
-def zero_frame(epochs):
-    """True for epochs with a 2-s spectrogram frame that is exactly zero."""
-    z = (epochs.reshape(len(epochs), 30, FS) == 0).all(2)
-    return (z[:, 1:] & z[:, :-1]).any(1)
 
 
 def one(job):

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mc2sleepnet"
+dynamic = ["version"]
+description = "Automatic sleep stage classification (sleep staging) from one EEG channel, with a pretrained model"
+readme = "PYPI.md"
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+authors = [{ name = "Younghoon Na" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "onnxruntime>=1.16"]
+keywords = ["sleep staging", "sleep stage classification", "EEG", "single-channel EEG", "polysomnography", "hypnogram", "EDF", "SHHS"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+torch = ["torch>=2.1"]
+
+[project.scripts]
+mc2sleepnet = "mc2sleepnet.stage:main"
+
+[project.urls]
+Demo = "https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet"
+Source = "https://github.com/younghoonNa/MC2SleepNet"
+Paper = "https://arxiv.org/abs/2502.17470"
+Weights = "https://huggingface.co/younghoonNa0223/MC2SleepNet"
+
+[tool.setuptools]
+packages = ["mc2sleepnet"]
+
+[tool.setuptools.package-data]
+mc2sleepnet = ["onnx/*.onnx"]
+
+[tool.setuptools.dynamic]
+version = { attr = "mc2sleepnet.__version__" }

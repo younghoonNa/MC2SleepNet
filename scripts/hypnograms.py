@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mc2sleepnet.metrics import scores
-from predict import load_model, stages
+from mc2sleepnet.stage import load_model, probabilities
 
 INK, GREY, BLUE, RED = "#191919", "#666666", "#257de0", "#ec4647"
 ROW = np.array([0, 2, 3, 4, 1])                                             # W, REM, N1, N2, N3 from the top
@@ -36,7 +36,7 @@ def main():
     for k, (title, rank) in enumerate((("Most accurate night", 0), ("Median night", len(order) // 2), ("Least accurate night", len(order) - 1))):
         i = order[rank]
         s = slice(start[i], start[i + 1])
-        true, guess = np.asarray(y[s]).astype(int), stages(net, np.array(x[s])).argmax(1)
+        true, guess = np.asarray(y[s]).astype(int), probabilities(net, np.array(x[s])).argmax(1)
         c = np.bincount(true * 5 + guess, minlength=25).reshape(5, 5)
         r = scores(c)
         assert abs(r["acc"] - acc[i]) < 0.01, (r["acc"], acc[i])            # same night, same model

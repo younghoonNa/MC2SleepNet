@@ -10,3 +10,7 @@ __pycache__/
 server/
 backup/
 *.stages.csv
+dist/
+build/
+*.egg-info/
+release/

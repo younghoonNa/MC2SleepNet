@@ -1,0 +1,25 @@
+# Builds the package, tries it, and puts it on PyPI when a release is published (trusted publishing, no password stored).
+name: publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build && python -m build
+      - name: Try the wheel in an empty folder
+        run: |
+          pip install dist/*.whl
+          mkdir /tmp/try && cd /tmp/try
+          python -c "import numpy as np; from mc2sleepnet import stage_array; n = stage_array(np.random.default_rng(0).normal(0, 20, 256 * 30 * 60), 256); assert len(n.stages) == 60, n; print(n)"
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-STAGES = ("W", "N1", "N2", "N3", "REM")
+from .stage import STAGES
 
 
 def official(folder, split):
