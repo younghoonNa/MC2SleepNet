@@ -1,6 +1,6 @@
 # MC2SleepNet
 
-[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470)
+[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet)
 
 **Sleep staging from one EEG channel.** PyTorch code for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
@@ -110,8 +110,9 @@ Tested with Python 3.11 and PyTorch 2.13. The pictures need `matplotlib` as well
 One EDF file and one EEG channel are enough, about 3 s per night on a CPU:
 
 ```
+curl -LO https://huggingface.co/younghoonNa0223/MC2SleepNet/resolve/main/mc2sleepnet_eight_cohorts.pt
 python predict.py night.edf --list                                                  # names of the channels
-python predict.py night.edf --channel C4 --ref A1 --weights mc2sleepnet.pt --out night.csv --plot night.png
+python predict.py night.edf --channel C4 --ref A1 --weights mc2sleepnet_eight_cohorts.pt --out night.csv --plot night.png
 ```
 
 The CSV has one row per 30-s epoch with the stage and the five probabilities:
@@ -121,7 +122,7 @@ epoch,start_s,stage,p_W,p_N1,p_N2,p_N3,p_REM
 1,0,W,0.9995,0.0001,0.0001,0.0001,0.0002
 ```
 
-- `--weights` takes a checkpoint of `train.py`, for example `runs/fine/best_mf1.pt`. Our trained weights are not online yet; the link will be added here.
+- **Weights** are on [Hugging Face](https://huggingface.co/younghoonNa0223/MC2SleepNet): `mc2sleepnet_eight_cohorts.pt` for your own recordings, `mc2sleepnet_shhs.pt` for the SHHS numbers above. A checkpoint of your own training works too (`runs/fine/best_mf1.pt`).
 - Leave out `--ref` if the channel is already a difference, such as `C4-A1` or `C3_M2`.
 - The models were trained on C4 or C3 against the opposite ear. Expect lower accuracy on other positions.
 - Resampling and filtering are done inside; the signal must be in physical units (V, mV or µV).

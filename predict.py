@@ -1,7 +1,7 @@
 """Sleep stages of one night from one EEG channel of an EDF file.
 
     python predict.py night.edf --list                                                  # names of the channels
-    python predict.py night.edf --channel C4 --ref A1 --weights mc2sleepnet.pt --out night.csv --plot night.png
+    python predict.py night.edf --channel C4 --ref A1 --weights mc2sleepnet_eight_cohorts.pt --out night.csv --plot night.png
 
 Leave out --ref when the channel is already a difference (C4-A1, EEG, C3_M2 ...). Runs on a CPU too.
 """
