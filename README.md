@@ -32,7 +32,12 @@ The masking ratio hardly matters: ten ratios from 0 to 85 % give 88.3 to 88.6 % 
 
 ![Hypnograms of the most accurate, the median and the least accurate test night](assets/hypnograms.png)
 
-93 % of the test nights reach at least 80 % accuracy; 20 nights stay below 60 %. In most of these 20 nights the problem is the signal of this one channel, not the sleep: with the same model, the other EEG channel of the same night (C3-A2) gives a median accuracy of 88 % instead of 49 %. The figure is made by `scripts/hypnograms.py`.
+> [!IMPORTANT]
+> **93 % of the test nights reach at least 80 % accuracy.** Only 20 of the 1,639 nights stay below 60 %.
+>
+> **In most of these 20 nights the problem is the signal of this one channel, not the sleep.** With the same model, the other EEG channel of the same night (C3-A2) gives a median accuracy of **88 % instead of 49 %**.
+
+The figure is made by `scripts/hypnograms.py`.
 
 ### Comparison with published models on SHHS visit 1
 
