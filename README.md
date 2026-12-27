@@ -2,7 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet)
 
-**Sleep staging from one EEG channel.** PyTorch code for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
+**Automatic sleep stage classification (sleep staging) from one EEG channel.** PyTorch code and trained weights for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
 - **SHHS visit 1:** accuracy 88.6 %, macro-F1 82.1 %, kappa 0.841 on 1,639 test nights, the same as in the paper.
 - **One model for eight cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.

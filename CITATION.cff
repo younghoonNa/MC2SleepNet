@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or the trained weights, please cite the paper below."
+type: software
+title: "MC2SleepNet: automatic sleep stage classification from one EEG channel"
+abstract: "PyTorch code, split lists and benchmark scores for sleep staging from one EEG channel. The model reads the raw signal and its spectrogram and is trained with contrastive learning and cross-masking. Test accuracy on SHHS visit 1 is 88.6 %, macro-F1 82.1 % and kappa 0.841; scores on eight cohorts of the National Sleep Research Resource are included."
+authors:
+  - family-names: Na
+    given-names: Younghoon
+version: 1.0.0
+date-released: "2026-12-27"
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/younghoonNa/MC2SleepNet"
+url: "https://huggingface.co/younghoonNa0223/MC2SleepNet"
+keywords:
+  - sleep staging
+  - automatic sleep stage classification
+  - single-channel EEG
+  - polysomnography
+  - SHHS
+  - deep learning
+  - PyTorch
+preferred-citation:
+  type: article
+  title: "MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification"
+  authors:
+    - {family-names: Na, given-names: Younghoon}
+    - {family-names: Ahn, given-names: Hyun Keun}
+    - {family-names: Lee, given-names: Hyun-Kyung}
+    - {family-names: Lee, given-names: Yoongeol}
+    - {family-names: Oh, given-names: Seung Hun}
+    - {family-names: Kim, given-names: Hongkwon}
+    - {family-names: Lee, given-names: Jeong-Gun}
+  journal: "arXiv preprint arXiv:2502.17470"
+  year: 2025
+  url: "https://arxiv.org/abs/2502.17470"
