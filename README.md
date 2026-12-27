@@ -1,11 +1,12 @@
 # MC2SleepNet
 
-[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677161-1f77b4.svg)](https://doi.org/10.5281/zenodo.25677161)
+[![arXiv](https://img.shields.io/badge/arXiv-2502.17470-b31b1b.svg)](https://arxiv.org/abs/2502.17470) [![Demo](https://img.shields.io/badge/Demo-try%20it%20in%20the%20browser-6a4ce2.svg)](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet) [![Weights](https://img.shields.io/badge/Hugging%20Face-weights-ffcc4d.svg)](https://huggingface.co/younghoonNa0223/MC2SleepNet) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677161-1f77b4.svg)](https://doi.org/10.5281/zenodo.25677161)
 
 **Automatic sleep stage classification (sleep staging) from one EEG channel.** PyTorch code and trained weights for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
 - **SHHS visit 1:** accuracy 88.6 %, macro-F1 82.1 %, kappa 0.841 on 1,639 test nights, the same as in the paper.
 - **One model for eight cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.
+- **[Try it in your browser](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet):** open an EDF file and get the hypnogram. Nothing to install, and the file stays on your computer.
 - All preparation, splits and scoring are in this repository, so other models can be compared on the same nights.
 
 ![Model](assets/model.png)
@@ -107,7 +108,7 @@ Tested with Python 3.11 and PyTorch 2.13. The pictures need `matplotlib` as well
 
 ## Score your own recording
 
-One EDF file and one EEG channel are enough, about 3 s per night on a CPU:
+The quickest way is the [demo page](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet). On your own machine, one EDF file and one EEG channel are enough (about 11 s per night on one CPU core, 4 s on four):
 
 ```
 curl -LO https://huggingface.co/younghoonNa0223/MC2SleepNet/resolve/main/mc2sleepnet_eight_cohorts.pt
