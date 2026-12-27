@@ -6,6 +6,7 @@
 
 - **SHHS visit 1:** accuracy 88.6 %, macro-F1 82.1 %, kappa 0.841 on 1,639 test nights, the same as in the paper.
 - **One model for eight cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.
+- **New hospital, used as installed:** kappa 0.704 on the 151 nights of the open HMC database from one EEG channel. GSSC reaches 0.674, SleePyCo 0.658 and YASA 0.638 on the same channel ([table](#a-hospital-the-model-has-never-seen)).
 - **[Try it in your browser](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet):** open an EDF file and get the hypnogram. Nothing to install, and the file stays on your computer.
 - **`pip install mc2sleepnet`:** stages of a night with one command, without PyTorch.
 - All preparation, splits and scoring are in this repository, so other models can be compared on the same nights.
@@ -102,6 +103,24 @@ F1 of each stage for the model trained on all eight cohorts, and mean ± SD over
 | SOF | 96.2 | 44.7 | 86.6 | 81.3 | 90.5 | 88.9 ± 4.8 | 76.8 ± 8.3 |
 
 More numbers, also for the other models and with the 21 predictions of an epoch added up: [`results/benchmark.csv`](results/benchmark.csv).
+
+### A hospital the model has never seen
+
+All 151 nights of the open [HMC sleep staging database](https://physionet.org/content/hmc-sleep-staging/1.1/) (Haaglanden Medisch Centrum, the Netherlands), scored with pretrained models as they are, from the same single channel (C4-M1). None of them was trained or tuned on HMC.
+
+| Model | Trained on | ACC | MF1 | κ |
+|---|---|---|---|---|
+| **MC2SleepNet** (`pip install mc2sleepnet`) | eight NSRR cohorts, 13,092 nights | **77.8** | **72.4** | **0.704** |
+| **MC2SleepNet**, SHHS checkpoint | SHHS, 3,724 nights | 76.4 | 69.8 | 0.687 |
+| [GSSC](https://github.com/jshanna100/gssc) 0.0.9 | four datasets, 2,652 nights | 75.6 | 72.3 | 0.674 |
+| [SleePyCo](https://github.com/gist-ailab/SleePyCo), SHHS checkpoint | SHHS | 74.7 | 68.1 | 0.658 |
+| [YASA](https://github.com/raphaelvallat/yasa) 0.8.1 | seven NSRR cohorts, 3,163 nights | 72.7 | 66.9 | 0.638 |
+
+- Kappa is 0.030 higher than that of GSSC (95 % interval 0.017 to 0.042); macro-F1 is level.
+- C3-M2 instead of C4-M1 gives 78.6 / 73.4 / 0.714, with the same order of the installable tools.
+- N1 is the weak stage (F1 33.5, GSSC 45.7), N3 a strong one (76.3, GSSC 65.7).
+
+The data are open, so everybody can repeat this: [`scripts/hmc.py`](scripts/hmc.py). F1 of each stage, C3-M2, and GSSC and YASA with more channels: [`results/hmc.csv`](results/hmc.csv). SleePyCo got the input of our package; it needs nine epochs before it scores the first one.
 
 ## Score your own recording
 
