@@ -4,8 +4,8 @@
 
 **Automatic sleep stage classification (sleep staging) from one EEG channel.** PyTorch code and trained weights for *MC2SleepNet: Multi-modal Cross-masking with Contrastive Learning for Sleep Stage Classification*, with scores on eight cohorts of the National Sleep Research Resource (NSRR).
 
+- **One model trained on 13,092 nights of eight NSRR cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.
 - **SHHS visit 1:** accuracy 88.6 %, macro-F1 82.1 %, kappa 0.841 on 1,639 test nights, the same as in the paper.
-- **One model for eight cohorts:** accuracy 80.9 to 90.1 %, macro-F1 70.7 to 82.8 % on 4,499 test nights.
 - **New hospital, used as installed:** kappa 0.704 on the 151 nights of the open HMC database from one EEG channel. GSSC reaches 0.674, SleePyCo 0.658 and YASA 0.638 on the same channel ([table](#a-hospital-the-model-has-never-seen)).
 - **[Try it in your browser](https://huggingface.co/spaces/younghoonNa0223/MC2SleepNet):** open an EDF file and get the hypnogram. Nothing to install, and the file stays on your computer.
 - **`pip install mc2sleepnet`:** stages of a night with one command, without PyTorch.
